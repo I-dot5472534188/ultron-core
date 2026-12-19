@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #17113b, #080910 70%);
+  color: #e9eaff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 20px;
+}
+h1 {
+  letter-spacing: 9px;
+  color: #b9a5ff;
+  text-shadow: 0 0 20px #795cff;
+}
+.status { color: #8c87b8; letter-spacing: 3px; font-size: 11px; }
+.orb {
+  width: 190px;
+  height: 190px;
+  margin: 55px auto 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9d1ff 0%, #795cff 12%, #25146c 48%, #080910 72%);
+  box-shadow: 0 0 25px #7755ff, 0 0 75px #4930c9;
+  animation: pulse 2.5s infinite alternate;
+}
+@keyframes pulse {
+  from { transform: scale(.95); filter: hue-rotate(0deg); }
+  to { transform: scale(1.06); filter: hue-rotate(30deg); }
+}
+.panel {
+  width: 100%;
+  max-width: 440px;
+  background: #111321;
+  border: 1px solid #40356f;
+  border-radius: 18px;
+  padding: 20px;
+}
+#chat {
+  height: 210px;
+  overflow-y: auto;
+  color: #d6d2ef;
+  font-size: 14px;
+  line-height: 1.6;
+}
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #5948a4;
+  background: #090b15;
+  color: white;
+  outline: none;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#4931a8,#1673c9);
+  color: white;
+  font-weight: bold;
+}
+small { color: #79749f; }
+</style>
+</head>
+<body>
+<h1>ULTRON</h1>
+<div class="status">● SYSTEM ONLINE</div>
+<div class="orb"></div>
+<div class="panel">
+  <div id="chat">
+    <b>ULTRON:</b> Interface initialized. Awaiting connection.
+  </div>
+  <input id="message" placeholder="Enter a command..." />
+  <button onclick="sendMessage()">TRANSMIT</button>
+  <small>PERSONAL AI INTERFACE · V1.0</small>
+</div>
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+  const msg = input.value.trim();
+  if (!msg) return;
+  chat.innerHTML += "<p><b>YOU:</b> " +
+    msg.replace(/[&<>"]/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
+    }[c])) + "</p>";
+  chat.innerHTML += "<p><b>ULTRON:</b> Interface received your message. AI connection not configured yet.</p>";
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
